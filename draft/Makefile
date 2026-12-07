@@ -63,6 +63,7 @@ ERRATUM_FIG  := $(FIGS)/erratum-kinetics.png
 PDFLATEX = pdflatex -interaction=nonstopmode -shell-escape -output-directory $(DRAFT)
 
 # Configure latexdiff
+LATEXDIFF = perl $(shell command -v latexdiff)
 BACKUP_DATE ?= 07-jul-2026
 DIFF_FLAGS = --flatten --math-markup=0 --type=CFONT --graphics-markup=none --exclude-textcmd="ref,eqref,label" --config="ARRENV=thebibliography|APACrefauthors"
 
@@ -107,7 +108,7 @@ $(DRAFT)/diff-%.pdf: $(DRAFT)/bak/%-$(BACKUP_DATE).tex $(DRAFT)/%.tex
 	  echo "Error: Backup file $< not found!"; \
 	  exit 1; \
 	fi
-	@latexdiff $(DIFF_FLAGS) $< $(word 2,$^) > $(DRAFT)/diff-$*.tex
+	@$(LATEXDIFF) $(DIFF_FLAGS) $< $(word 2,$^) > $(DRAFT)/diff-$*.tex
 	@$(PDFLATEX) $(DRAFT)/diff-$*.tex > /dev/null 2>&1
 	@$(PDFLATEX) $(DRAFT)/diff-$*.tex > /dev/null 2>&1
 

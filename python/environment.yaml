@@ -4,11 +4,15 @@ channels:
   - conda-forge
 dependencies:
   - python=3.12
-  - pandas
+  - numpy=1.26.*
   - scipy
+  - pandas=2.*
+  - matplotlib
+  - sympy
+  - numba=0.59.*
   - pyvista
   - tabulate
   - pip
   - pip:
       - autograd
-      - burnman
+      - burnman==2.1.0
